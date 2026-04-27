@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Briefing — Sample</title>
+<style>
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    background-color: #faf8f5;
+    color: #2c2c2c;
+    line-height: 1.6;
+  }
+  h1 {
+    font-size: 1.4em;
+    font-weight: normal;
+    border-bottom: 2px solid #8b7355;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    color: #3d3027;
+  }
+  .subtitle {
+    font-size: 0.85em;
+    color: #7a6e5d;
+    margin-bottom: 24px;
+  }
+  .section-divider {
+    border: none;
+    border-top: 2px solid #8b7355;
+    margin: 32px 0 24px 0;
+  }
+  .section-title {
+    font-size: 1.1em;
+    font-weight: normal;
+    color: #3d3027;
+    margin-bottom: 16px;
+  }
+  .segment {
+    margin-bottom: 24px;
+  }
+  .segment-header {
+    font-size: 0.8em;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8b7355;
+    border-bottom: 1px solid #d4c9b8;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+  .segment-header.assignments { color: #5c4a2f; }
+  .segment-header.classes { color: #2c5f6e; }
+  .segment-header.events { color: #5c4a2f; }
+  .cal-entry {
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 3px solid #d4c9b8;
+  }
+  .cal-entry.urgent { border-left-color: #8b2500; }
+  .cal-entry.past { border-left-color: #c8c0b5; opacity: 0.65; }
+  .cal-entry .cal-title {
+    font-weight: bold;
+    font-size: 0.95em;
+  }
+  .cal-entry .cal-detail {
+    font-size: 0.85em;
+    color: #4a4a4a;
+  }
+  .cal-entry .cal-time {
+    font-size: 0.85em;
+    color: #7a6e5d;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.7em;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge.today { background: #8b2500; color: #fff; }
+  .badge.tomorrow { background: #c45a00; color: #fff; }
+  .badge.past { background: #b0a898; color: #fff; }
+  .badge.submitted { background: #2c5f2e; color: #fff; }
+  .tier {
+    margin-bottom: 28px;
+  }
+  .tier-header {
+    font-size: 0.8em;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8b7355;
+    border-bottom: 1px solid #d4c9b8;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+  .tier-header.action { color: #8b2500; border-color: #c4a882; }
+  .tier-header.high { color: #5c4a2f; }
+  .email-entry {
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 3px solid #d4c9b8;
+  }
+  .email-entry.action { border-left-color: #8b2500; }
+  .email-entry.high { border-left-color: #8b7355; }
+  .sender {
+    font-weight: bold;
+    font-size: 0.95em;
+  }
+  .account-tag {
+    font-size: 0.75em;
+    color: #7a6e5d;
+    font-style: italic;
+  }
+  .subject {
+    font-size: 0.95em;
+    margin: 2px 0;
+  }
+  .summary {
+    font-size: 0.88em;
+    color: #4a4a4a;
+  }
+  .footer {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid #d4c9b8;
+    font-size: 0.8em;
+    color: #7a6e5d;
+  }
+  .sample-banner {
+    background: #f4ecd8;
+    border: 1px solid #c4a882;
+    color: #5c4a2f;
+    font-size: 0.78em;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+    h1 { font-size: 1.2em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-banner">Sample output — all senders, classes, and email contents below are fabricated for illustration.</div>
+
+<h1>Daily Briefing</h1>
+<div class="subtitle">Tuesday, October 21, 2025 &middot; Calendar + Work + Personal</div>
+
+<!-- ═══════════════════════════════════════════ CALENDAR ═══ -->
+<div class="section-title">Today&#8217;s Schedule</div>
+
+<!-- SEGMENT A: Assignments -->
+<div class="segment">
+  <div class="segment-header assignments">Assignments Due This Week</div>
+
+  <div class="cal-entry urgent">
+    <div class="cal-title">Problem Set 6 <span class="badge today">Today</span></div>
+    <div class="cal-detail">CS 350 &mdash; Operating Systems &middot; Due Tue Oct 21 at 11:59 pm</div>
+  </div>
+
+  <div class="cal-entry urgent">
+    <div class="cal-title">Lab Writeup 4 <span class="badge tomorrow">Tomorrow</span></div>
+    <div class="cal-detail">PHYS 211 &mdash; Mechanics Lab &middot; Due Wed Oct 22 at 5:00 pm</div>
+  </div>
+
+  <div class="cal-entry">
+    <div class="cal-title">Reading Quiz 8</div>
+    <div class="cal-detail">HIST 240 &middot; Due Thu Oct 23</div>
+  </div>
+
+  <div class="cal-entry">
+    <div class="cal-title">Project Milestone 2</div>
+    <div class="cal-detail">CS 350 &mdash; Operating Systems &middot; Due Fri Oct 24 at 11:59 pm</div>
+  </div>
+
+  <div class="cal-entry">
+    <div class="cal-title">Essay 2: Comparative Argument</div>
+    <div class="cal-detail">PHIL 180 &middot; Due Sun Oct 26 at 9:00 pm</div>
+  </div>
+
+  <div class="cal-entry past">
+    <div class="cal-title">Quiz 7 <span class="badge past">Past &mdash; Graded</span></div>
+    <div class="cal-detail">PHYS 211 &middot; Was due Mon Oct 20</div>
+  </div>
+</div>
+
+<!-- SEGMENT B: Today's Classes -->
+<div class="segment">
+  <div class="segment-header classes">Today&#8217;s Classes</div>
+
+  <div class="cal-entry">
+    <div class="cal-title">CS 350 &mdash; Operating Systems</div>
+    <div class="cal-time">10:00 am &ndash; 11:30 am</div>
+    <div class="cal-detail">Whitman Hall, Room 214</div>
+  </div>
+
+  <div class="cal-entry">
+    <div class="cal-title">PHIL 180 &mdash; Ethics &amp; Reasoning</div>
+    <div class="cal-time">1:00 pm &ndash; 2:15 pm</div>
+    <div class="cal-detail">Aldridge Hall, Room 102</div>
+  </div>
+
+  <div class="cal-entry">
+    <div class="cal-title">PHYS 211 Lab Section</div>
+    <div class="cal-time">3:00 pm &ndash; 5:00 pm</div>
+    <div class="cal-detail">Science Center, Lab 3B</div>
+  </div>
+</div>
+
+<!-- SEGMENT C: Other Events -->
+<div class="segment">
+  <div class="segment-header events">Other Events Today</div>
+
+  <div class="cal-entry">
+    <div class="cal-title">1:1 with Internship Mentor</div>
+    <div class="cal-time">5:30 pm &ndash; 6:00 pm</div>
+    <div class="cal-detail">Video call (link in event)</div>
+  </div>
+
+  <div class="cal-entry">
+    <div class="cal-title">Reading Group: Augustine, Confessions Bk. III</div>
+    <div class="cal-time">7:30 pm &ndash; 9:00 pm</div>
+    <div class="cal-detail">Aldridge Hall lounge</div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════════════════════════════ EMAIL ═══════ -->
+<div class="section-title">Yesterday&#8217;s Emails &mdash; Mon Oct 20</div>
+
+<!-- TIER 1: ACTION REQUIRED -->
+<div class="tier">
+  <div class="tier-header action">Action Required</div>
+
+  <div class="email-entry action">
+    <div class="sender">Mailroom &mdash; Aldridge Hall <span class="account-tag">(Personal)</span></div>
+    <div class="subject">Package ready for pickup &mdash; Locker B-14</div>
+    <div class="summary">A package arrived for you and is held at locker B-14. Pickup window closes Friday at 8:00 pm before items are returned to sender. Code was sent in a separate email.</div>
+  </div>
+
+  <div class="email-entry action">
+    <div class="sender">Prof. A. Rivers &mdash; CS 350 <span class="account-tag">(Work)</span></div>
+    <div class="subject">Re: Office hours conflict this week</div>
+    <div class="summary">Prof. Rivers cannot meet at the time you proposed and asks for two or three alternative slots before Thursday. Reply with availability today &mdash; she leaves for a conference Friday morning.</div>
+  </div>
+
+  <div class="email-entry action">
+    <div class="sender">University Health Services <span class="account-tag">(Work)</span></div>
+    <div class="subject">Annual immunization records due Oct 31</div>
+    <div class="summary">Your immunization record on file is incomplete. Upload a current TDaP record by October 31 to avoid a registration hold for spring term.</div>
+  </div>
+</div>
+
+<!-- TIER 2: HIGH PRIORITY -->
+<div class="tier">
+  <div class="tier-header high">High Priority</div>
+
+  <div class="email-entry high">
+    <div class="sender">R. Chen &mdash; Project Partner <span class="account-tag">(Work)</span></div>
+    <div class="subject">Milestone 2: split &amp; meeting time</div>
+    <div class="summary">Proposes you take the scheduler benchmarks and they take the writeup; suggests meeting Wednesday 7&ndash;8 pm to align on figures before Friday submission. Confirm or counter.</div>
+  </div>
+
+  <div class="email-entry high">
+    <div class="sender">Office of Financial Aid <span class="account-tag">(Work)</span></div>
+    <div class="subject">Spring billing statement available</div>
+    <div class="summary">Spring statement is posted with payment due Dec 15. No outstanding balance from fall. Review the line items when you have a few minutes &mdash; nothing urgent.</div>
+  </div>
+
+  <div class="email-entry high">
+    <div class="sender">Mom <span class="account-tag">(Personal)</span></div>
+    <div class="subject">Thanksgiving travel?</div>
+    <div class="summary">Asks if you want her to book your Thanksgiving flight while fares are still reasonable. Wants a yes/no by the weekend so she can pull the trigger.</div>
+  </div>
+</div>
+
+<!-- TIER 3: NOTABLE -->
+<div class="tier">
+  <div class="tier-header">Notable</div>
+
+  <div class="email-entry">
+    <div class="sender">CS 350 &mdash; LMS <span class="account-tag">(Work)</span></div>
+    <div class="subject">Assignment graded: Problem Set 5</div>
+    <div class="summary">Problem Set 5 grade is posted. Log into the LMS to view the rubric and any TA comments.</div>
+  </div>
+
+  <div class="email-entry">
+    <div class="sender">PHIL 180 &mdash; Prof. M. Halloran <span class="account-tag">(Work)</span></div>
+    <div class="subject">Thursday class will be a guest lecture</div>
+    <div class="summary">Class-wide announcement: visiting scholar Dr. K. Whitfield will lead Thursday&#8217;s session on Stoic ethics. No reading change. Attendance expected.</div>
+  </div>
+
+  <div class="email-entry">
+    <div class="sender">Career Services <span class="account-tag">(Work)</span></div>
+    <div class="subject">Resume drop-in hours this week</div>
+    <div class="summary">Drop-in resume reviews available Tue&ndash;Thu, 1&ndash;4 pm. No appointment required. Walk-ins only.</div>
+  </div>
+
+  <div class="email-entry">
+    <div class="sender">Library Services <span class="account-tag">(Work)</span></div>
+    <div class="subject">Hold available: &#8220;The Idea of a University&#8221;</div>
+    <div class="summary">Your hold is ready at the main desk. Pickup expires October 28.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ FOOTER ═════ -->
+<div class="footer">
+  47 emails processed (24 Work &middot; 23 Personal) &middot; 37 filtered out &middot; 10 items surfaced &middot; 21 calendar events this week &middot; Generated Tue Oct 21, 2025 at 7:00 am
+</div>
+
+</body>
+</html>

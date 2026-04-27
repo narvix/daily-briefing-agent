@@ -1,0 +1,53 @@
+{
+  "_comment": "Example RemoteTrigger configuration for the daily briefing agent. Replace every <PLACEHOLDER> with your own values. UUIDs and environment IDs are tenant-specific — do not commit yours.",
+  "name": "Daily Briefing",
+  "cron_expression": "0 12 * * *",
+  "enabled": true,
+  "mcp_connections": [
+    {
+      "connector_uuid": "<your-gmail-connector-uuid>",
+      "name": "Gmail",
+      "url": "https://gmail.mcp.claude.com/mcp"
+    },
+    {
+      "connector_uuid": "<your-google-calendar-connector-uuid>",
+      "name": "Google-Calendar",
+      "url": "https://calendar.mcp.claude.com/mcp"
+    },
+    {
+      "connector_uuid": "<your-composio-connector-uuid>",
+      "name": "Composio",
+      "url": "https://connect.composio.dev/mcp"
+    }
+  ],
+  "job_config": {
+    "ccr": {
+      "environment_id": "<your-environment-id>",
+      "session_context": {
+        "model": "claude-opus-4-7",
+        "sources": [
+          {
+            "git_repository": {
+              "url": "https://github.com/<your-username>/<your-archive-repo>"
+            }
+          }
+        ],
+        "allowed_tools": ["Bash", "Read", "Write", "Edit", "Glob", "Grep"]
+      },
+      "events": [
+        {
+          "data": {
+            "uuid": "<generate-fresh-uuid>",
+            "session_id": "",
+            "type": "user",
+            "parent_tool_use_id": null,
+            "message": {
+              "content": "<paste the full contents of prompt.md here, with all {{PLACEHOLDERS}} replaced>",
+              "role": "user"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
